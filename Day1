@@ -1,0 +1,34 @@
+1. Even Numbers
+for i in range(1, 51):
+    if i % 2 == 0:
+        print(i)
+2. Sum Of Numbers
+total = 0
+for i in range(1, 11):
+    total += i
+print(total)
+3.Sum Of Even Numbers
+total = 0
+for i in range(1, 21):
+    if i % 2 == 0:
+        total += i
+print(total)
+4.Count Even Numbers
+count = 0
+for i in range(1, 51):
+    if i % 2 == 0:
+        count += 1
+print(count)
+5.Rating Category
+rating = int(input("Enter rating: "))
+
+if rating == 5:
+    print("Excellent")
+elif rating == 4:
+    print("Very Good")
+elif rating == 3:
+    print("Good")
+elif rating == 2 or rating == 1:
+    print("Bad")
+else:
+    print("Invalid Rating")
