@@ -55,6 +55,79 @@ print ("-".join(words))
 
 
 12.Anagram
+word1 = "hello"
+word2 = "world"
+wrd1=sorted(word1)
+wrd2=sorted(word2)
+if wrd1==wrd2:
+    print("Anagram")
+else:
+    print("Not a Anagram")
+
+13.Frequent Element in a List
+numbers = [10, 20, 10, 30, 10, 20, 40]
+max_count = 0
+most_frequent = 0
+for num in numbers:
+    count = numbers.count(num)
+    if count > max_count:
+        max_count = count
+        most_frequent = num
+print("Most frequent element:", most_frequent)
+print("Frequency:", max_count)
+
+14.Merge two lists and sort the result
+list1 = [10, 40, 20]
+list2 = [30, 50, 5]
+new_list =list1+list2
+print(sorted(new_list))
+
+15.Capitalize the First Letter of Every Word
+text = "python is easy to learn"
+print(text.title())
+
+16.Count Uppercase and Lowercase Letters
+text = "Hello Python WORLD"
+upper = 0
+lower = 0
+for ch in text:
+    if ch.isupper():
+        upper += 1
+    elif ch.islower():
+        lower += 1
+print("Uppercase letters:", upper)
+print("Lowercase letters:", lower)
+
+17.Longest Word
+text = "Python programming is interesting"
+words = text.split()
+longest = ""
+for word in words:
+    if len(word) > len(longest):
+        longest = word
+print("Longest word:", longest)
+print("Length:", len(longest))
+
+18.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
