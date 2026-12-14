@@ -1,1 +1,62 @@
+1.List Comprehenson - Psitive number
+numbers=[12,3,4,-5,43,-23,-243,4]
+new_list=[num for num in numbers if num > 0]
+print(new_list)
+
+
+2.Square of Numbers
+numbers=[1,2,3,4,5]
+new_list = [num**2 for num in numbers]
+print(new_list)
+
+3.Remove Duplicates
+numbers = [10,20,10,30,20,40,50,30]
+nodup = []
+for num in numbers:
+    if num not in nodup:
+        nodup.append(num)
+print(unique)
+
+4.Sort- Ascending
+numbers = [45, 12, 89, 23, 5, 67]
+num=sorted(numbers)
+print(num)
+
+5.Sort -Descending
+numbers=[89, 67, 45, 23, 12, 5]
+num=sorted(numbers, reverse=True)
+print(num)
+
+6.dict.get()
+student = {"name": "Arun", "age": 21, "city": "Chennai"}
+print(student.get("city"))
+
+7.enumerate()
+fruits = ["Apple", "Banana", "Mango"]
+for index, name in enumerate(fruits, start=1):
+    print(index, name)
+
+8.String Manipulation-replace()
+text = "I love Java"
+print(text.replace("Java", "Python"))
+
+9.String Manipulation-strip()
+text = "   Welcome to Python   "
+print(text)
+print(text.strip())
+
+10.String Manipulation-split()
+text = "Python is easy to learn"
+print(text.split()
+
+11.join()
+words = ["Java", "Python", "Excel"]
+print ("-".join(words))
+
+
+12.Anagram
+
+
+
+
 
