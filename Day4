@@ -65,16 +65,19 @@ else:
     print("Not a Anagram")
 
 13.Frequent Element in a List
-numbers = [10, 20, 10, 30, 10, 20, 40]
-max_count = 0
-most_frequent = 0
-for num in numbers:
-    count = numbers.count(num)
-    if count > max_count:
-        max_count = count
-        most_frequent = num
-print("Most frequent element:", most_frequent)
-print("Frequency:", max_count)
+numbers = []
+if len(numbers) == 0:
+    print("The list is empty.")
+else:
+    max_count = 0
+    most_frequent = 0
+    for num in numbers:
+        count = numbers.count(num)
+        if count > max_count:
+            max_count = count
+            most_frequent = num
+    print("Most frequent element:", most_frequent)
+    print("Frequency:", max_count)
 
 14.Merge two lists and sort the result
 list1 = [10, 40, 20]
