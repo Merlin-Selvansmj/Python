@@ -108,7 +108,58 @@ for word in words:
 print("Longest word:", longest)
 print("Length:", len(longest))
 
-18.
+18.Remove Spaces and Vowels
+text = "Hello Python World"
+result = ""
+for ch in text:
+    if ch.lower() not in "aeiou" and ch != " ":
+        result += ch
+print(result)
+
+19.Common Elements in Two Lists
+list1 = [10, 20, 30, 40, 50]
+list2 = [30, 40, 50, 60, 70]
+common = list(set(list1)&set(list2))
+print(common)  
+
+20.Fibonacci Series
+def print_fibonacci(n):
+  a, b = 0, 1
+  for _ in range(n):
+    print(a, end=" ")
+    a, b = b, a + b
+n=int(input())
+print_fibonacci(n) 
+
+21.Count the Frequency of Each Character in a String
+def char_frequency(text):
+    freq = {}
+    for char in text:
+        freq[char] = freq.get(char, 0) + 1
+    for char in sorted(freq):
+       print(char, ":", freq[char])
+word = input()
+char_frequency(word)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
