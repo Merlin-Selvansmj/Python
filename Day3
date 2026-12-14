@@ -76,6 +76,46 @@ n = int(input("Enter a number: "))
 print(is_prime(n))
 
 8.Second Largest
+n = int(input())
+arr = list(map(int, input().split()))
+lar = float('-inf')
+sec_lar = float('-inf')
+for num in arr:
+    if num > lar:
+        sec_lar = lar
+        lar = num
+    elif num > sec_lar and num != lar:
+        sec_lar = num
+if sec_lar == float('-inf'):
+    print("There is no second largest element.")
+else:
+    print("Second largest number is:", sec_lar)
+
+9.Remove Duplicate from the list 
+def remove_duplicates(arr):
+    seen = set()
+    result = []
+    for num in arr:
+        if num not in seen:
+            seen.add(num)
+            result.append(num)
+    return result
+arr = list(map(int, input().split()))
+unique_list = remove_duplicates(arr)
+print("List without duplicates:", unique_list)
+
+10.Frequency of each Element 
+def count_frequency(arr):
+    freq = {}
+    for item in arr:
+        freq[item] = freq.get(item, 0) + 1
+    return freq
+arr = list(map(int, input().split()))
+result = count_frequency(arr)
+print(result)
+
+
+
 
 
  
