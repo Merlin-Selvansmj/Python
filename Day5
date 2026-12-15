@@ -1,1 +1,147 @@
+1.Default argument 
+def power(base, exp=2):
+ return base**exp
+print(power(5))  
+print(power(2, 3)) 
+
+2.Return Multiple value in a function 
+def min_max(numbers):
+    minimum = min(numbers)
+    maximum = max(numbers)
+    return minimum, maximum
+numbers = [10, 25, 5, 40, 15]
+smallest, largest = min_max(numbers)
+print("Minimum:", smallest)
+print("Maximum:", largest)
+
+3.Safe Division
+try:
+    num1 = int(input())
+    num2 = int(input())
+    result = num1 / num2
+    print("Result:", result)
+except ZeroDivisionError:
+    print("Cannot divide by zero.")
+
+4.Integer Input Validation
+while True:
+    try:
+        num = int(input("Enter an integer: "))
+        print("Valid number:", num)
+        break
+    except ValueError:
+        print("Invalid input. Try again.")
+        
+5.Write Name into the file 
+    with open("names.txt", "w") as file:
+    for i in range(5):
+        name = input("Enter name: ")
+        file.write(name + "\n")
+print("Names saved successfully.")
+
+6.Read File
+with open("names.txt", "r") as file:
+  for i, name in enumerate(file, start=1):
+    print(i, name.strip())
+
+7.Count Words in a Text File
+with open("names.txt", "r") as file:
+    content = file.read()
+    words = content.split()
+    print("Total words:", len(words))
+
+8.Word Frequency in a File
+with open("names.txt", "r") as file:
+    content = file.read().lower()
+    words = content.split()
+    frequency = {}
+    for word in words:
+        frequency[word] = frequency.get(word, 0) + 1
+    for word, count in frequency.items():
+        print(word, ":", count)
+
+9.Sum Numbers from a File
+total = 0
+with open("names.txt", "r") as file:
+    for line in file:
+        try:
+            num = int(line.strip())
+            total += num
+        except ValueError:
+            continue
+print("Total sum:", total)
+
+10.Mini to-do-list
+
+while True:
+    print("\n1. Add Task")
+    print("2. View Tasks")
+    print("3. Delete Task")
+    print("4. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        task = input("Enter a task: ")
+
+        with open("todo.txt", "a") as file:
+            file.write(task + "\n")
+
+        print("Task added successfully!")
+
+    elif choice == "2":
+        try:
+            with open("todo.txt", "r") as file:
+                tasks = file.readlines()
+
+            if not tasks:
+                print("No tasks available.")
+            else:
+                print("\nYour Tasks:")
+                for i, task in enumerate(tasks, start=1):
+                    print(i, task.strip())
+
+        except FileNotFoundError:
+            print("No tasks available.")
+
+    elif choice == "3":
+        try:
+            with open("todo.txt", "r") as file:
+                tasks = file.readlines()
+
+            for i, task in enumerate(tasks, start=1):
+                print(i, task.strip())
+
+            if tasks:
+                num = int(input("Enter task number to delete: "))
+
+                if 1 <= num <= len(tasks):
+                    tasks.pop(num - 1)
+
+                    with open("todo.txt", "w") as file:
+                        file.writelines(tasks)
+
+                    print("Task deleted successfully!")
+                else:
+                    print("Invalid task number.")
+            else:
+                print("No tasks to delete.")
+
+        except FileNotFoundError:
+            print("No tasks available.")
+        except ValueError:
+            print("Please enter a valid number.")
+
+    elif choice == "4":
+        print("Thank you!")
+        break
+    else:
+        print("Invalid choice. Try again.")
+
+
+
+
+
+
+
 
