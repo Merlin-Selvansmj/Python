@@ -1,0 +1,136 @@
+1.List Slicing
+numbers = [10, 20, 30, 40, 50, 60, 70, 80] 
+print(numbers[:3])
+print(numbers[:-3])
+print(numbers[::2])
+
+2.Rotate a List by K Positions Using Slicing
+numbers = [5, 10, 15, 20, 25, 30]
+k = 2
+k = k % len(numbers)
+rotated = numbers[-k:] + numbers[:-k]
+print(rotated)
+
+3.Sort a list of words by length
+words = ["Python", "Java", "C", "JavaScript", "HTML", "SQL"]
+result = sorted(words, key=len)
+print(result)
+
+4.Sort a List of Tuples by Marks
+students = [
+    ("Arun", 75),
+    ("Priya", 90),
+    ("Kumar", 65),
+    ("Divya", 85)
+]
+result = sorted(students, key=lambda x: x[1], reverse=True)
+print(result)
+
+5.Sort a List of Dictionaries
+employees = [
+    {"name": "Arun", "salary": 30000},
+    {"name": "Priya", "salary": 45000},
+    {"name": "Kumar", "salary": 25000},
+    {"name": "Divya", "salary": 40000}
+]
+result = sorted(employees, key=lambda x: x["salary"],reverse=True)
+print(result)
+
+6.Factorial Using Recursion
+def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    else:
+        return n * factorial(n - 1)
+print(factorial(6))
+
+
+7.Sum of Digits Using Recursion
+def sum_digits(n):
+    if n == 0:
+        return 0
+    else:
+        return (n % 10) + sum_digits(n // 10)
+print(sum_digits(5678))
+
+8.Fibonacci Using Recursion
+def fibonacci(n):
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        return fibonacci(n - 1) + fibonacci(n - 2)
+print(fibonacci(7))
+
+9.Reverse a String Using Recursion
+def reverse_string(s):
+    if len(s) == 0:
+        return s
+    else:
+        return reverse_string(s[1:]) + s[0]
+print(reverse_string("Python"))
+
+10.Binary Search
+numbers = [5, 15, 25, 35, 45, 55, 65]
+target = 35
+low = 0
+high = len(numbers) - 1
+while low <= high:
+    mid = (low + high) // 2
+    if numbers[mid] == target:
+        print("Element found at index:", mid)
+        break
+    elif numbers[mid] < target:
+        low = mid + 1
+    else:
+        high = mid - 1
+else:
+    print("Element not found")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
