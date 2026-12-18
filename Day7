@@ -1,0 +1,93 @@
+1.Primes upto N
+def is_prime(n):
+    if n <= 1:
+        return False
+    factors = 0
+    for i in range(1, n + 1):
+        if n % i == 0:
+            factors = factors + 1
+    if factors == 2:
+        return True
+    else:
+        return False
+def print_primes(limit):
+    for num in range(2, limit + 1):
+        if is_prime(num):
+            print(num, end=" ")
+print_primes(30)
+
+2.Word Frequency
+def word_frequency(sentence):
+    words = sentence.lower().split()
+    counts = {}
+    for word in words:
+        if word in counts:
+            counts[word] = counts[word] + 1
+        else:
+            counts[word] = 1
+    output = []
+    for word in counts:
+        output.append(word + ": " + str(counts[word]))
+    print(", ".join(output))
+word_frequency("the cat and the hat and the bat")
+word_frequency("   The   CAT   and   the   hat   ")
+
+3.Remove Duplicate
+def remove_duplicates(items):
+    result = []
+    for item in items:
+        if item not in result:
+            result.append(item)
+    return result
+numbers = [1, 2, 2, 3, 1, 4]
+print(remove_duplicates(numbers))
+
+4. Sort Employees by Salary
+def sort_employees(employees):
+    n = len(employees)
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            if employees[j]["salary"] < employees[j + 1]["salary"]:
+                temp = employees[j]
+                employees[j] = employees[j + 1]
+                employees[j + 1] = temp
+    for emp in employees:
+        print(emp["name"], end=", ")
+    print()
+data = [
+    {"name": "Arun", "salary": 30000},
+    {"name": "Priya", "salary": 45000},
+    {"name": "Kavin", "salary": 25000}
+]
+sort_employees(data)
+
+5. File with Bad Data
+
+def process_file(filename):
+    total = 0
+    skipped = 0
+    try:
+        file = open(filename, "r")
+        for line in file:
+            line = line.strip()
+            try:
+                number = int(line)
+                total = total + number
+            except ValueError:
+                skipped = skipped + 1
+        file.close()
+        print("Sum =", total, ", Skipped =", skipped)
+    except FileNotFoundError:
+        print("File does not exist.")
+f = open("numbers.txt", "w")
+f.write("10\n20\nabc\n30\n")
+f.close()
+process_file("numbers.txt")
+
+
+numbers.txt
+10
+20
+abc
+30
+
