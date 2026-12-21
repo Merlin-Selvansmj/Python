@@ -15,7 +15,7 @@ nodup = []
 for num in numbers:
     if num not in nodup:
         nodup.append(num)
-print(unique)
+print(nodup)
 
 4.Sort- Ascending
 numbers = [45, 12, 89, 23, 5, 67]
