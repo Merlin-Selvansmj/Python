@@ -1,0 +1,218 @@
+1.Student Class
+class Student:
+    def __init__(self, name, roll_number, marks):
+        self.name = name
+        self.roll_number = roll_number
+        self.marks = marks
+    def display(self):
+        print("Name:", self.name)
+        print("Roll Number:", self.roll_number)
+        print("Marks:", self.marks)
+student1 = Student("Anu", 201, 76)
+student1.display()
+
+2.Rectangle Class
+class Rectangle:
+    def __init__(self, length, width):
+        self.length = length
+        self.width = width
+    def area(self):
+        return self.length * self.width
+    def perimeter(self):
+        return 2 * (self.length + self.width)
+rect = Rectangle(10, 5)
+print("Length:", rect.length)
+print("Width:", rect.width)
+print("Area:", rect.area())
+print("Perimeter:", rect.perimeter())
+
+3.BankAccount
+class BankAccount:
+    def __init__(self, account_holder, balance):
+        self.account_holder = account_holder
+        self.balance = balance
+    def deposit(self, amount):
+        if amount > 0:
+            self.balance += amount
+            print("Deposit successful!")
+        else:
+            print("Invalid deposit amount!")
+    def withdraw(self, amount):
+        if amount <= 0:
+            print("Invalid withdrawal amount!")
+        elif amount > self.balance:
+            print("Insufficient balance!")
+        else:
+            self.balance -= amount
+            print("Withdrawal successful!")
+    def get_balance(self):
+        print("Account Holder:", self.account_holder)
+        print("Current Balance:", self.balance)
+account = BankAccount("Jansi", 5000)
+account.deposit(80000)
+account.withdraw(1000)
+account.get_balance()
+
+4.__str__()
+class Student:
+    def __init__(self, name, roll_number, marks):
+        self.name = name
+        self.roll_number = roll_number
+        self.marks = marks
+    def __str__(self):
+        return (
+            "Name: " + self.name +
+            "\nRoll Number: " + str(self.roll_number) +
+            "\nMarks: " + str(self.marks)
+        )
+student1 = Student("Abi", 201, 98)
+print(student1)
+
+5.List of Student Objects
+class Student:
+    def __init__(self, name, roll_number, marks):
+        self.name = name
+        self.roll_number = roll_number
+        self.marks = marks
+students = [
+    Student("Arun", 101, 85),
+    Student("Bala", 102, 92),
+    Student("Charan", 103, 78),
+    Student("David", 104, 88),
+    Student("Ezhil", 105, 95)
+]
+highest = students[0]
+for student in students:
+    if student.marks > highest.marks:
+        highest = student
+print("Student with Highest Marks")
+print("Name:", highest.name)
+print("Roll Number:", highest.roll_number)
+print("Marks:", highest.marks)
+
+
+6.Sort Student by Marks
+class Student:
+    def __init__(self, name, roll_number, marks):
+        self.name = name
+        self.roll_number = roll_number
+        self.marks = marks
+students = [
+    Student("Arun", 101, 85),
+    Student("Bala", 102, 92),
+    Student("Charan", 103, 78),
+    Student("David", 104, 88),
+    Student("Ezhil", 105, 95)
+]
+sorted_students = sorted(
+    students,
+    key=lambda student: student.marks,
+    reverse=True
+)
+print("Students Sorted by Marks:")
+for student in sorted_students:
+    print(student.name, "-", student.marks)
+
+    7.Class Variable (Object Counter)
+    class Student:
+    count = 0
+    def __init__(self, name):
+        self.name = name
+        Student.count += 1
+
+    def display(self):
+        print("Student Name:", self.name)
+student1 = Student("Arun")
+student2 = Student("Bala")
+student3 = Student("Charan")
+student1.display()
+student2.display()
+student3.display()
+print("Total Students Created:", Student.count)
+
+8.Inheritance (Person and Student)
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+class Student(Person):
+    def __init__(self, name, age, roll_number, marks):
+        super().__init__(name, age)
+        self.roll_number = roll_number
+        self.marks = marks
+    def display(self):
+        print("Name:", self.name)
+        print("Age:", self.age)
+        print("Roll Number:", self.roll_number)
+        print("Marks:", self.marks)
+student1 = Student("Ali", 21, 143, 85)
+student1.display()
+
+9.Method Overriding (Animal and Dog)
+class Animal:
+    def sound(self):
+        print("Animal makes a sound")
+class Dog(Animal):
+    def sound(self):
+        print("Dog barks")
+class Cat(Animal):
+    def sound(self):
+        print("Cat meows")
+animal1 = Animal()
+dog1 = Dog()
+cat1 = Cat()
+animal1.sound()
+dog1.sound()
+cat1.sound()
+
+10.Employee Management System
+class Employee:
+    def __init__(self, emp_id, name, salary):
+        self.emp_id = emp_id
+        self.name = name
+        self.salary = salary
+    def display(self):
+        print("Employee ID:", self.emp_id)
+        print("Name:", self.name)
+        print("Salary:", self.salary)
+        print("--------------------")
+employees = [
+    Employee(101, "Arun", 25000),
+    Employee(102, "Bala", 30000),
+    Employee(103, "Charan", 28000),
+    Employee(104, "David", 35000),
+    Employee(105, "Ezhil", 32000)
+]
+print("All Employee Details:")
+for emp in employees:
+    emp.display()
+search_id = int(input("Enter Employee ID to search: "))
+found = False
+for emp in employees:
+    if emp.emp_id == search_id:
+        print("Employee Found:")
+        emp.display()
+        found = True
+        break
+if not found:
+    print("Employee Not Found!")
+update_id = int(input("Enter Employee ID to update salary: "))
+found = False
+for emp in employees:
+    if emp.emp_id == update_id:
+        new_salary = float(input("Enter New Salary: "))
+        if new_salary >= 0:
+            emp.salary = new_salary
+            print("Salary Updated Successfully!")
+        else:
+            print("Invalid Salary!")
+        found = True
+        break
+if not found:
+    print("Employee Not Found!")
+highest = max(employees, key=lambda emp: emp.salary)
+print("\nEmployee with Highest Salary:")
+highest.display()
+
+
+
