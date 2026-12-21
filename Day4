@@ -47,7 +47,7 @@ print(text.strip())
 
 10.String Manipulation-split()
 text = "Python is easy to learn"
-print(text.split()
+print(text.split())
 
 11.join()
 words = ["Java", "Python", "Excel"]
